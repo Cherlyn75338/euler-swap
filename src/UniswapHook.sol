@@ -29,6 +29,7 @@ contract UniswapHook is BaseHook {
     PoolKey internal _poolKey;
 
     error LockedHook();
+    error InvalidPoolKey();
 
     constructor(address evc_, address _poolManager) BaseHook(IPoolManager(_poolManager)) {
         evc = evc_;
@@ -86,6 +87,15 @@ contract UniswapHook is BaseHook {
         nonReentrantHook
         returns (bytes4, BeforeSwapDelta, uint24)
     {
+        // Enforce single-pair usage by validating the provided PoolKey matches the activated pair
+        require(
+            key.hooks == IHooks(address(this))
+                && Currency.unwrap(key.currency0) == Currency.unwrap(_poolKey.currency0)
+                && Currency.unwrap(key.currency1) == Currency.unwrap(_poolKey.currency1)
+                && key.fee == _poolKey.fee && key.tickSpacing == _poolKey.tickSpacing,
+            InvalidPoolKey()
+        );
+
         IEulerSwap.Params memory p = CtxLib.getParams();
 
         uint256 amountInWithoutFee;
