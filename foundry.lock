@@ -1,0 +1,17 @@
+{
+  "lib/ethereum-vault-connector": {
+    "rev": "4538f07342d116c6ade2af6d2aeac5398bfb578d"
+  },
+  "lib/euler-vault-kit": {
+    "rev": "83481a4e95d4d2ee50c95843841be952bbf3f48d"
+  },
+  "lib/forge-std": {
+    "rev": "1eea5bae12ae557d589f9f0f0edae2faa47cb262"
+  },
+  "lib/openzeppelin-contracts": {
+    "rev": "acd4ff74de833399287ed6b31b4debf6b2b35527"
+  },
+  "lib/v4-periphery": {
+    "rev": "9628c36b4f5083d19606e63224e4041fe748edae"
+  }
+}
