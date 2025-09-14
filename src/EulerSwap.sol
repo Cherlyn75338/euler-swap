@@ -96,7 +96,7 @@ contract EulerSwap is IEulerSwap, EVCUtil, UniswapHook {
     }
 
     /// @inheritdoc IEulerSwap
-    function getAssets() external view returns (address asset0, address asset1) {
+    function getAssets() external view nonReentrantView returns (address asset0, address asset1) {
         Params memory p = CtxLib.getParams();
 
         asset0 = IEVault(p.vault0).asset();
